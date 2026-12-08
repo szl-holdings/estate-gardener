@@ -1,0 +1,21 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "Dockerfile",
+  "README.md",
+  "app.py",
+  "assets",
+  "assets/szl-card",
+  "assets/szl-card/mesh-receipts.svg",
+  "assets/szl-card/org-context.svg",
+  "static",
+  "static/index.html"
+ ],
+ "generated_utc": "2026-11-26T23:34:02Z",
+ "head": "33a66bca9d1a86f22adb5ed5bf4dbad0e34c9359",
+ "kind": "space",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/estate-gardener",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}
