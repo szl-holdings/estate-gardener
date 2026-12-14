@@ -2,10 +2,23 @@
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/estate-gardener](https://huggingface.co/spaces/SZLHOLDINGS/estate-gardener), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
 
+## Scope and data boundary
+
+This repository is an operational GitHub-side source mirror of the SZLHOLDINGS/estate-gardener Space and carries the Space frontend, backend and Dockerfile. The described loop handles public SZLHOLDINGS dataset READMEs and proposed-license JSON records. Clinical scope is UNKNOWN: the excerpt does not state whether the repository is non-clinical, provides no patient-data or PHI policy, and does not state that operation is synthetic-only.
+
 ## Run it
 
 - ```bash
 docker build -t estate-gardener . && docker run -p 7860:7860 estate-gardener
+## What this is NOT
+
+- It is not a dataset README writer: it only proposes license blocks, never writes to any dataset README, and does not maintain topics, READMEs or other artifacts.
+- It is not an unbounded scan: each cycle lists up to 100 public SZLHOLDINGS datasets and reads READMEs for the first 30 without a license tag.
+- It is not guaranteed to write a record: one JSON record is written to SZLHOLDINGS/frontier-54-runs under officers/ only when a write token is configured.
+- It is not an author-identifying record system: records contain a SHA-256 of their own content but no signature, and nothing in a record identifies its writer.
+- It is not persistent across restarts or rebuilds: state kept under /data resets because the Space has no persistent storage.
+- Current running status is UNKNOWN: the card reports a pause on 2026-11-12 pending security review and a separate RUNNING measurement on 2026-11-14. The measured deployment used shared cpu-basic hardware; no GPU or performance claims are made.
+
 ```
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/estate-gardener
 
